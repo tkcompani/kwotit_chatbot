@@ -27,45 +27,32 @@ def webhook(
 #create an endpoint: POST webhook
 @webhook_router.post("/webhook")
 async def receive_message(request: Request):
+
     #request for data
     data = await request.json()
-    message = "None"
 
     #extract message data
     #validation
     if data["object"] == "whatsapp_business_account":
         print("from whatsapp: valid[yes]")
     else:
-        print("from wa: invalid")
+        print("from whatsapp: invalid")
 
-    #Check event type
+    ##Handling messages
+    print(data, "\n")
+
+    #send response to msgs
     try:
-        if data["entry"][0]["changes"][0]["value"]["messages"]:
-            print("This is a message event! :)")
 
-            #check message event type: text,audio or image
-            #message type handling
-            if data["entry"][0]["changes"][0]["value"]["messages"][0]["text"]:
-                print("Message event type: TEXT \n")
+        send_text_message(data=data)
 
-                #update message var val
-                message = data["entry"][0]["changes"][0]["value"]["messages"][0]["text"]["body"]
-            else:
-                print("Other events!")
+        return {
+            "success_status": "True"
+        }
 
-    except KeyError as e:
-        print("A key is missing")
-    finally:
-        print(f"Message received: {message}")
-
-    #send msg or response
-    try:
-        res = send_text_message(data=data)
-        print(res)
     except httpx.ConnectError:
         print("Network was interrupted, try again!")
-    
-    return {
-        "success": "True"
-    }
+        return {
+            "success_status": "False"
+        }
 
