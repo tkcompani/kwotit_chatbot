@@ -9,7 +9,7 @@ VERSION = "v26.0"
 TOKEN = os.getenv("WHATSAPP_ACCESS_TOKEN")
 
 #respond to the sender
-def send_text_message(data):
+def send_text_message(data, response):
 
     response_URL = f"https://graph.facebook.com/{VERSION}/{PHONE_NUMBER_ID}/messages/"
 
@@ -46,7 +46,7 @@ def send_text_message(data):
 
         status = statuses[0]
         
-        print("Message status: ", status.get("status"))
+        print("📢 Message status: ", status.get("status"))
     
     else:
         print("Unknown/Unhandled WA event!")
@@ -55,10 +55,10 @@ def send_text_message(data):
     payload = {
         "messaging_product": "whatsapp",
         "to": sender,
-        #"to": "233246224769",- direct test
         "type": "text",
         "text": {
-            "body": f"Hello {sender_un}! Thanks for contacting KwoTit :)"
+            #"body": 
+            "body": f"{response}"
         }
     }
     

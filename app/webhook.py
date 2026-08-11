@@ -3,8 +3,9 @@ from fastapi.responses import PlainTextResponse
 from dotenv import load_dotenv
 
 from .whatsapp import send_text_message
+from .bot import process_msg
 
-import os, httpx
+import os, httpx, httpcore
 
 load_dotenv()
 webhook_router = APIRouter()
@@ -44,7 +45,22 @@ async def receive_message(request: Request):
     #send response to msgs
     try:
 
-        send_text_message(data=data)
+        #process mssg -> send after
+        value = data["entry"][0]["changes"][0]["value"]
+        
+        messages = value.get("messages")
+        response = ""
+        sender = ""
+
+        if messages:
+            message = messages[0]
+            if message.get("type") == "text":
+                sender = message.get("from")
+                text = message.get("text", {}).get("body")
+
+                response = process_msg(sender, text) #process msg
+
+        send_text_message(data, response)
 
         return {
             "success_status": "True"
@@ -52,6 +68,10 @@ async def receive_message(request: Request):
 
     except httpx.ConnectError:
         print("Network was interrupted, try again!")
+    except httpcore.ReadTimeout:
+        print("Operation timed out: maybe token expired, Thom :|!")
+    except httpx.ConnectTimeout:
+        print("Internet error occured!")
         return {
             "success_status": "False"
         }
