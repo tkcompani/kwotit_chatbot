@@ -1,32 +1,52 @@
 
-user_state = [
-    {"sender": "", "state": ""}
-]
+#state of users - storage
+user_states = {
+"sender": {
+    "state": "MAIN_MENU",
+    }
+}
 
 def process_msg(sender, message):
 
-    user_state[0]["sender"] = f"{sender}"
+    #init new users
+    if sender not in user_states:
+        user_states[sender] = {
+            "state": "MAIN_MENU"
+        }
+
+    #some vars
+    state = user_states[sender]["state"]
 
     if message == "Hi" or message == "Hello" or message == "Hey":
-        user_state[0]["state"] = "MAIN_MENU"
+        user_states[sender]["state"] = "MAIN_MENU"
         return f"Welcome {sender} to Kwotit! How can i help you today:\n1. Ask a question\n2. Quote leads\n3. Help\n4. Get support"
 
     elif message == "1":
-        user_state[0]["state"] == "ASK_QUESTION"
+        user_states[sender]["state"] = "ASK_QUESTION"
         return f"{sender} what's your question?"
     
     elif message == "2":
-        user_state[0]["state"] = "QUOTE_LEADS"
+        user_states[sender]["state"] = "QUOTE_LEADS"
         return f"{sender} i will get your up to date leads list now!"
     
     elif message == "3":
-        user_state[0]["state"] = "HELP"
+        user_states[sender]["state"] = "HELP"
         return f"{sender} how may i help you?"
     
     elif message == "4":
-        user_state[0]["state"] = "SUPPORT"
-        return f"{sender} the support team will contact you sson!"
+        user_states[sender]["state"] = "SUPPORT"
+        return f"{sender} the support team will contact you soon!"
     
     else:
-        return f"You chose what i don't understand yet, sorry!"
+        #while True:
+        if state == "MAIN_MENU":
+            return f"{sender} please select a valid response option!"
+        elif state == "ASK_QUESTION":
+            return f"{sender} your question has been received!"
+        elif state == "QUOTE_LEADS":
+            return "Your leads are being delivered soon!"
+        elif state == "HELP":
+            return f"{sender} i have received your help request!"
+        elif state == "SUPPORT":
+            return "The support team will contact you, please excercise patience."
 

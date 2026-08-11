@@ -57,7 +57,6 @@ def send_text_message(data, response):
         "to": sender,
         "type": "text",
         "text": {
-            #"body": 
             "body": f"{response}"
         }
     }
