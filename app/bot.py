@@ -8,7 +8,7 @@ user_states = {
 
 def process_msg(sender, message):
 
-    #init new users
+    #init new users - using an in-memory dict...
     if sender not in user_states:
         user_states[sender] = {
             "state": "MAIN_MENU"
@@ -17,9 +17,9 @@ def process_msg(sender, message):
     #some vars
     state = user_states[sender]["state"]
 
-    if message == "Hi" or message == "Hello" or message == "Hey":
+    if message == "Hi" or message == "Hello" or message == "Hey" or message == "menu":
         user_states[sender]["state"] = "MAIN_MENU"
-        return f"Welcome {sender} to Kwotit! How can i help you today:\n1. Ask a question\n2. Quote leads\n3. Help\n4. Get support"
+        return f"Welcome {sender} to Kwotit! How can i help you today:\n1. Ask a question\n2. Quote leads\n3. Help\n4. Get support\n\n\tCall 'menu' anytime you want to see this message!"
 
     elif message == "1":
         user_states[sender]["state"] = "ASK_QUESTION"
